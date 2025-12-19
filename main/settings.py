@@ -168,44 +168,41 @@ REDIS_DB = 0
 CELERY_BROKER_URL = config('CELERY_BROKER_URL')
 CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND')
 CELERY_BEAT_SCHEDULE = {
-    # Задача #1: Очистка старых файлов (каждый день в 3:00)
+   
     'cleanup-old-temp-files': {
         'task': 'users.tasks.cleanup_old_temp_files',
         'schedule': crontab(hour=3, minute=0),
     },
     
-    # Задача #2: Деактивация неактивных пользователей (каждый день в 2:00)
+
     'deactivate-inactive-users': {
         'task': 'users.tasks.deactivate_inactive_users_task',
         'schedule': crontab(hour=2, minute=0),
     },
     
-    # Задача #3: Ежедневный отчет (каждый день в 9:00)
+   
     'send-daily-report': {
         'task': 'users.tasks.send_daily_report',
         'schedule': crontab(hour=9, minute=0),
     },
     
-    # Для ТЕСТА:  каждую минуту (потом удали)
+   
     'test-cleanup-every-minute': {
         'task': 'users.tasks.cleanup_old_temp_files',
-        'schedule': crontab(minute='*/1'),  # Каждую минуту
+        'schedule': crontab(minute='*/1'), 
     },
 }
 
 
-# Email настройки
-# Use console backend by default in development; the previous value had an
-# accidental space which broke the backend import.
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'  # или твой SMTP сервер
-EMAIL_PORT = 587
+EMAIL_HOST = 'smtp.gmail.com'  
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = config('EMAIL_HOST_USER')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-ADMIN_EMAIL = 'admin@example.com'  # ← для получения статистики
+ADMIN_EMAIL = 'admin@example.com'  
 
 
